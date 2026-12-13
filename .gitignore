@@ -25,3 +25,7 @@ __pycache__/
 # CAD / slicer exports (keep sources, ignore generated)
 *.gcode
 *.3mf.bak
+
+# Desktop builds of the firmware logic
+firmware/host/test_social_battery
+firmware/host/simulate
