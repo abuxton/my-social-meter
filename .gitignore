@@ -1,0 +1,27 @@
+# Arduino / PlatformIO build output
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.hex
+*.uf2
+*.bin
+*.elf
+*.map
+
+# Editors and OS cruft
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Python (simulator / tooling)
+__pycache__/
+*.pyc
+.venv/
+
+# CAD / slicer exports (keep sources, ignore generated)
+*.gcode
+*.3mf.bak
