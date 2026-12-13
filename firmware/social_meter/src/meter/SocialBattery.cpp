@@ -67,19 +67,16 @@ void SocialBattery::updateCharge(uint32_t elapsedMs) {
   switch (sound_) {
     case Sound::Loud:
       perMin = -s_.loudDrainPerMin;
-      if (isMoving()) perMin -= s_.minglingDrainPerMin;
       break;
     case Sound::Chatter:
       perMin = -s_.chatterDrainPerMin;
-      if (isMoving()) perMin -= s_.minglingDrainPerMin;
       break;
     case Sound::Quiet:
-      if (quietMs_ >= s_.rechargeDelayMs) {
-        perMin = s_.quietRechargePerMin;
-        if (isMoving()) perMin += s_.walkRechargePerMin;
-      }
+      // Only sitting still in the quiet recharges you.
+      if (quietMs_ >= s_.rechargeDelayMs && !isMoving()) perMin = s_.quietRechargePerMin;
       break;
   }
+  if (isMoving()) perMin -= s_.movingDrainPerMin;  // steps always drain
   charge_ = clampCharge(charge_ + perMin * elapsedMs / kMsPerMin);
 }
 
