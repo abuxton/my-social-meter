@@ -3,15 +3,15 @@
 A wearable **social battery** meter badge, pinned or buttoned on, worn purely for comedy.
 
 It watches how much you move and how much talking is going on around you, and drains a
-little 5-LED badge on your chest accordingly. Four green LEDs means you're fully charged
+little 5-LED badge on your chest accordingly. All five LEDs lit means you're fully charged
 and ready to mingle. One lonely red LED means it's time to go home. Tap the badge to check
 it; it also lights up by itself after 10 seconds of loud noise.
 
 ```
-Full        G G G G       (four green)
-            G G G
-            G G
-            G
+Full        R G G G G     (all five)
+            R G G G
+            R G G
+            R G
 Depleted    R             (single red, blinks when nearly empty)
 ```
 
@@ -20,7 +20,8 @@ Depleted    R             (single red, blinks when nearly empty)
 - **Movement:** the onboard IMU counts steps and general activity.
 - **Talking / noise:** the onboard microphone measures sound level (loudness only; no audio
   is recorded or kept).
-- **Battery logic:** chatter and noise drain the social battery; quiet time slowly recharges it.
+- **Battery logic:** chatter, noise and steps drain the social battery; sitting still somewhere
+  quiet slowly recharges it.
   Full rules: [docs/battery-rules.md](docs/battery-rules.md).
 - **Display:** 5 discrete LEDs, 4 green and 1 red, stepping down as the battery drains. Dark
   until you tap the badge or it's been loud for a while.

@@ -18,11 +18,10 @@ struct MeterSettings {
   // --- Drain and recharge, in charge points per minute (charge is 0..100). ---
   float chatterDrainPerMin = 0.6f;   // ~2h45m of conversation from full to empty
   float loudDrainPerMin = 1.2f;      // ~1h25m of party from full to empty
-  float minglingDrainPerMin = 0.3f;  // extra drain when moving AND it's noisy
-  float quietRechargePerMin = 0.4f;  // ~4h10m of quiet from empty to full
-  float walkRechargePerMin = 0.4f;   // extra recharge when moving AND it's quiet
-                                     // (set to 0, or negative, if steps shouldn't help)
-  uint32_t rechargeDelayMs = 120000; // quiet needed before recharging starts (2 min)
+  float movingDrainPerMin = 0.3f;    // drain while moving, on top of any noise drain.
+                                     // Moving also stops quiet time recharging you.
+  float quietRechargePerMin = 0.4f;  // ~4h10m of quiet, sitting still, from empty to full
+  uint32_t rechargeDelayMs = 120000; // quiet and still needed before recharging starts (2 min)
 
   // --- Movement ---
   float movingStepsPerMin = 60.0f;   // average step rate that counts as "moving"
@@ -32,7 +31,7 @@ struct MeterSettings {
   uint32_t displayOnMs = 5000;          // how long the LEDs stay lit once triggered
   uint32_t loudTriggerSeconds = 10;     // continuous loud noise needed to light up
   uint32_t loudGapToleranceMs = 2000;   // gaps shorter than this don't break "continuous"
-  uint32_t loudCooldownSeconds = 60;    // after a loud trigger, wait this long before another
+  uint32_t loudCooldownSeconds = 300;   // after a loud trigger, wait this long before another (5 min)
   bool tapNeedsDouble = false;          // true = double tap only (fewer accidental bumps)
 
   // --- Display: what the LEDs show ---
@@ -42,9 +41,9 @@ struct MeterSettings {
   float criticalCharge = 5.0f;
   uint32_t blinkPeriodMs = 500;
   // LED pattern for levels 1..5. Bit 0 = red, bits 1-4 = green 1-4 (green 1 next to red).
-  // Default: full = all four green, stepping down to the single red.
-  // For a bar graph that always includes red, use {0x01, 0x03, 0x07, 0x0F, 0x1F}.
-  uint8_t levelPattern[5] = {0x01, 0x02, 0x06, 0x0E, 0x1E};
+  // Default: a bar graph. Full = all five lit, stepping down to the single red.
+  // For "four green when full, red only when empty", use {0x01, 0x02, 0x06, 0x0E, 0x1E}.
+  uint8_t levelPattern[5] = {0x01, 0x03, 0x07, 0x0F, 0x1F};
 };
 
 // ---------------------------------------------------------------------------

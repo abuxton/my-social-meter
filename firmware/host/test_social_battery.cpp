@@ -41,7 +41,7 @@ static void test_starts_full_and_dark() {
   CHECK(b.level() == 5);
   CHECK(!b.displayOn());
   CHECK(b.ledMask() == 0);
-  CHECK(b.levelMask() == 0x1E);  // four green, red off
+  CHECK(b.levelMask() == 0x1F);  // all five lit
 }
 
 static void test_classify() {
@@ -67,7 +67,7 @@ static void test_loud_drains_faster() {
   CHECK_NEAR(b.charge(), 100.0f - 12.0f, 0.05f);
 }
 
-static void test_mingling_drains_extra() {
+static void test_moving_while_noisy_drains_extra() {
   MeterSettings s;
   SocialBattery b(s);
   run(b, s, 2 * 60000, CHATTER, 100);  // warm up the step average
@@ -98,20 +98,21 @@ static void test_short_lull_does_not_recharge() {
   CHECK_NEAR(b.charge(), 100.0f - 12.0f, 0.1f);
 }
 
-static void test_quiet_walk_recharges_extra() {
+static void test_quiet_walk_drains() {
   MeterSettings s;
   SocialBattery b(s);
   run(b, s, 50 * 60000, CHATTER);
   run(b, s, 3 * 60000, QUIET, 100);  // delay passes, step average warms up
   float before = b.charge();
+  CHECK(b.isMoving());
   run(b, s, 10 * 60000, QUIET, 100);
-  CHECK_NEAR(b.charge() - before, 8.0f, 0.1f);  // (0.4 + 0.4) * 10
+  CHECK_NEAR(before - b.charge(), 3.0f, 0.1f);  // 0.3 * 10, and no recharge
 }
 
 static void test_charge_clamps() {
   MeterSettings s;
   SocialBattery b(s);
-  run(b, s, 10 * 60000, QUIET, 100);
+  run(b, s, 10 * 60000, QUIET);
   CHECK_NEAR(b.charge(), 100.0f, 0.001f);
   run(b, s, 200 * 60000, LOUD);
   CHECK_NEAR(b.charge(), 0.0f, 0.001f);
@@ -126,13 +127,13 @@ static void test_levels_and_patterns() {
   CHECK(b.level() == 5);
   run(b, s, 10 * 60000, CHATTER);  // 76
   CHECK(b.level() == 4);
-  CHECK(b.levelMask() == 0x0E);
+  CHECK(b.levelMask() == 0x0F);
   run(b, s, 30 * 60000, CHATTER);  // 58
   CHECK(b.level() == 3);
-  CHECK(b.levelMask() == 0x06);
+  CHECK(b.levelMask() == 0x07);
   run(b, s, 35 * 60000, CHATTER);  // 37
   CHECK(b.level() == 2);
-  CHECK(b.levelMask() == 0x02);
+  CHECK(b.levelMask() == 0x03);
   run(b, s, 25 * 60000, CHATTER);  // 22
   CHECK(b.level() == 2);
   run(b, s, 10 * 60000, CHATTER);  // 16
@@ -145,7 +146,7 @@ static void test_tap_shows_then_hides() {
   SocialBattery b(s);
   b.update(s.updateMs, 0, QUIET, true);
   CHECK(b.displayOn());
-  CHECK(b.ledMask() == 0x1E);
+  CHECK(b.ledMask() == 0x1F);
   run(b, s, s.displayOnMs - 2 * s.updateMs, QUIET);
   CHECK(b.displayOn());
   run(b, s, 2 * s.updateMs, QUIET);
@@ -206,9 +207,9 @@ static void test_cooldown_blocks_repeat_loud_trigger() {
   SocialBattery b(s);
   run(b, s, 10000, LOUD);
   CHECK(b.displayOn());
-  run(b, s, 30000, LOUD);  // still loud, but inside the 60 s cooldown
+  run(b, s, 280000, LOUD);  // still loud, but inside the 5 min cooldown
   CHECK(!b.displayOn());
-  run(b, s, 30000, LOUD);  // cooldown over and 10 s+ of loud since
+  run(b, s, 20000, LOUD);  // 5 min after the first trigger, and still loud
   CHECK(b.displayOn());
 }
 
@@ -251,10 +252,10 @@ int main() {
       {"classify sound", test_classify},
       {"chatter drains at rate", test_chatter_drains_at_rate},
       {"loud drains faster", test_loud_drains_faster},
-      {"mingling drains extra", test_mingling_drains_extra},
+      {"moving while noisy drains extra", test_moving_while_noisy_drains_extra},
       {"quiet recharges after delay", test_quiet_recharges_after_delay},
       {"short lull does not recharge", test_short_lull_does_not_recharge},
-      {"quiet walk recharges extra", test_quiet_walk_recharges_extra},
+      {"quiet walk drains", test_quiet_walk_drains},
       {"charge clamps 0..100", test_charge_clamps},
       {"levels and LED patterns", test_levels_and_patterns},
       {"tap shows then hides", test_tap_shows_then_hides},

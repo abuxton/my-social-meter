@@ -1,5 +1,5 @@
 # Recovering from the party.
 30 chatter 0        # still a bit drained from last night's chat on the phone
 120 quiet 0         # sofa
-45 quiet 110 tap    # long walk
+45 quiet 110 tap    # long walk (steps still cost you a little)
 60 quiet 0
