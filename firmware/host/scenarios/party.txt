@@ -1,0 +1,8 @@
+# Friday night: get ready, walk to the pub, a few hours of noise, walk home.
+20 quiet 0          # getting ready
+15 quiet 100        # walk to the pub
+10 chatter 20 tap   # arrive, say hello, check the meter
+90 loud 30          # it's busy
+30 loud 80          # working the room
+30 chatter 10       # quieter corner
+20 quiet 100        # walk home

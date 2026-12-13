@@ -1,0 +1,10 @@
+# A day at the office with meetings.
+60 quiet 5          # emails
+60 chatter 5 tap    # stand-up that wasn't
+45 quiet 5
+10 quiet 90         # coffee run
+60 chatter 10       # lunch with the team
+90 quiet 5
+60 chatter 5        # back-to-back meetings
+30 chatter 5 tap    # and another one
+15 quiet 100        # walk to the station
